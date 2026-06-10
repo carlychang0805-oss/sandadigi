@@ -773,7 +773,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1050,5 +1050,13 @@
         }
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "讀取快取檔案 D:\\Workspace\\Projects\\IssueReport-Rewrite\\40_Development\\issue-report-site\\IssueReportEntities\\obj\\project.nuget.cache 時發生問題: 'b' is an invalid start of a value. Path: $ | LineNumber: 0 | BytePositionInLine: 0."
+    }
+  ]
 }

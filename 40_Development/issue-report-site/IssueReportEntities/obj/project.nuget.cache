@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "seMd1X1T8Ac=",
+  "dgSpecHash": "AHM8/nriS4k=",
   "success": true,
   "projectFilePath": "D:\\Workspace\\Projects\\IssueReport-Rewrite\\40_Development\\issue-report-site\\IssueReportEntities\\IssueReportEntities.csproj",
   "expectedPackageFiles": [
@@ -20,5 +20,15 @@
     "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\npgsql\\10.0.3\\npgsql.10.0.3.nupkg.sha512",
     "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\npgsql.entityframeworkcore.postgresql\\10.0.2\\npgsql.entityframeworkcore.postgresql.10.0.2.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "message": "讀取快取檔案 D:\\Workspace\\Projects\\IssueReport-Rewrite\\40_Development\\issue-report-site\\IssueReportEntities\\obj\\project.nuget.cache 時發生問題: 'b' is an invalid start of a value. Path: $ | LineNumber: 0 | BytePositionInLine: 0.",
+      "projectPath": "D:\\Workspace\\Projects\\IssueReport-Rewrite\\40_Development\\issue-report-site\\IssueReportEntities\\IssueReportEntities.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Workspace\\Projects\\IssueReport-Rewrite\\40_Development\\issue-report-site\\IssueReportEntities\\IssueReportEntities.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

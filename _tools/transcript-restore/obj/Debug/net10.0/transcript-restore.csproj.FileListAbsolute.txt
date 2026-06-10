@@ -1,0 +1,15 @@
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\bin\Debug\net10.0\transcript-restore.exe
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\bin\Debug\net10.0\transcript-restore.deps.json
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\bin\Debug\net10.0\transcript-restore.runtimeconfig.json
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\bin\Debug\net10.0\transcript-restore.dll
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\bin\Debug\net10.0\transcript-restore.pdb
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.GeneratedMSBuildEditorConfig.editorconfig
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.AssemblyInfoInputs.cache
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.AssemblyInfo.cs
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.csproj.CoreCompileInputs.cache
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.sourcelink.json
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.dll
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\refint\transcript-restore.dll
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.pdb
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\transcript-restore.genruntimeconfig.cache
+D:\Workspace\Projects\IssueReport-Rewrite\_tools\transcript-restore\obj\Debug\net10.0\ref\transcript-restore.dll

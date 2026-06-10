@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "transcript-restore/1.0.0": {
+        "runtime": {
+          "transcript-restore.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "transcript-restore/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="IssueReportEntities/IssueReportEntities.csproj" />
+  <Project Path="IssueReportSite/IssueReportSite.csproj" />
+</Solution>

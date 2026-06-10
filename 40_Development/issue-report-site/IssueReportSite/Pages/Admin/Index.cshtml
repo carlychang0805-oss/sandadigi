@@ -1,0 +1,121 @@
+@page "/Admin/Index"
+@model IssueReportSite.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "問題管理後台";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">問題管理後台</h1>
+        <p class="text-muted small mb-0">篩選、瀏覽與進入處理頁</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div class="card shadow-sm mb-3">
+    <div class="card-header">查詢條件</div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">系統</label>
+                <select asp-for="FilterSystemModuleCode" class="form-select" data-testid="filter-system-module">
+                    <option value="">全部</option>
+                    @foreach (var module in Model.FilterOptions.SystemModules)
+                    {
+                        <option value="@module.Code">@module.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">回報人</label>
+                <select asp-for="FilterReporterName" class="form-select" data-testid="filter-reporter">
+                    <option value="">全部</option>
+                    @foreach (var reporter in Model.FilterOptions.Reporters)
+                    {
+                        <option value="@reporter">@reporter</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">狀態</label>
+                <select asp-for="FilterStatusCode" class="form-select" data-testid="filter-status">
+                    <option value="">全部</option>
+                    @foreach (var status in Model.FilterOptions.Statuses)
+                    {
+                        <option value="@status.Code">@status.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <button type="submit" class="btn btn-primary" data-testid="btn-search">查詢</button>
+                <a asp-page="/Admin/Index" class="btn btn-outline-secondary" data-testid="btn-reset">重設</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.IssueReports is not null)
+{
+    <div class="card shadow-sm">
+        <div class="card-header">回報清單</div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" data-testid="admin-issue-list">
+                <thead class="table-light">
+                    <tr>
+                        <th>案號</th>
+                        <th>系統</th>
+                        <th>回報人</th>
+                        <th>狀態</th>
+                        <th>回報時間</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < Model.IssueReports.Items.Count; i++)
+                    {
+                        var item = Model.IssueReports.Items[i];
+                        <tr>
+                            <td>@item.ReportNumber</td>
+                            <td>@item.SystemModuleName</td>
+                            <td>@item.ReporterName</td>
+                            <td><span class="@IssueReportStatusUiHelper.GetBadgeClass(item.StatusName, item.StatusCode)">@item.StatusName</span></td>
+                            <td>@DateTimeHelper.FormatDateTime(item.ReportAt)</td>
+                            <td>
+                                <a asp-page="/Admin/Edit" asp-route-id="@item.Id" class="btn btn-primary btn-sm" data-testid="btn-edit-@i" title="編輯">編輯</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.IssueReports.TotalPages > 1)
+        {
+            <div class="card-footer">
+                <nav aria-label="頁面導覽" data-testid="pagination">
+                    <ul class="pagination pagination-sm mb-0 justify-content-end">
+                        <li class="page-item @(Model.IssueReports.HasPreviousPage ? "" : "disabled")">
+                            <a class="page-link" asp-route-PageIndex="@(Model.IssueReports.PageIndex - 1)" asp-route-FilterSystemModuleCode="@Model.FilterSystemModuleCode" asp-route-FilterReporterName="@Model.FilterReporterName" asp-route-FilterStatusCode="@Model.FilterStatusCode">上一頁</a>
+                        </li>
+                        @for (var p = 1; p <= Model.IssueReports.TotalPages; p++)
+                        {
+                            <li class="page-item @(p == Model.IssueReports.PageIndex ? "active" : "")">
+                                <a class="page-link" asp-route-PageIndex="@p" asp-route-FilterSystemModuleCode="@Model.FilterSystemModuleCode" asp-route-FilterReporterName="@Model.FilterReporterName" asp-route-FilterStatusCode="@Model.FilterStatusCode">@p</a>
+                            </li>
+                        }
+                        <li class="page-item @(Model.IssueReports.HasNextPage ? "" : "disabled")">
+                            <a class="page-link" asp-route-PageIndex="@(Model.IssueReports.PageIndex + 1)" asp-route-FilterSystemModuleCode="@Model.FilterSystemModuleCode" asp-route-FilterReporterName="@Model.FilterReporterName" asp-route-FilterStatusCode="@Model.FilterStatusCode">下一頁</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        }
+    </div>
+}

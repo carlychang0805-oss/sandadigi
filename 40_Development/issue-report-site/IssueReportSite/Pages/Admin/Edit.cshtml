@@ -1,0 +1,116 @@
+@page "/Admin/Edit/{id:guid}"
+@model IssueReportSite.Pages.Admin.EditModel
+@{
+    ViewData["Title"] = "問題處理";
+}
+
+@if (Model.EditData is not null)
+{
+    var data = Model.EditData;
+    var readOnly = IssueReportStatusUiHelper.IsAdminEditReadOnly(data.StatusCode);
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h4 mb-0">問題處理 — @data.ReportNumber</h1>
+            <p class="text-muted small mb-0">上區唯讀、下區可編（結案後唯讀）</p>
+        </div>
+        <a asp-page="/Admin/Index" class="btn btn-secondary btn-sm" data-testid="btn-back-admin-index">返回清單</a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success">@Model.SuccessMessage</div>
+    }
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-danger">@errorMessage</div>
+    }
+
+    <div class="card shadow-sm mb-4" data-testid="admin-edit-readonly-section">
+        <div class="card-header">回報資訊（唯讀）</div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">案號</dt><dd class="col-sm-9">@data.ReportNumber</dd>
+                <dt class="col-sm-3">系統</dt><dd class="col-sm-9">@data.SystemModuleName</dd>
+                <dt class="col-sm-3">回報人</dt><dd class="col-sm-9">@data.ReporterName</dd>
+                <dt class="col-sm-3">目前狀態</dt><dd class="col-sm-9"><span class="@IssueReportStatusUiHelper.GetBadgeClass(data.StatusName, data.StatusCode)">@data.StatusName</span></dd>
+                <dt class="col-sm-3">回報時間</dt><dd class="col-sm-9">@DateTimeHelper.FormatDateTime(data.ReportAt)</dd>
+                <dt class="col-sm-3">問題描述</dt><dd class="col-sm-9">@data.IssueDescription</dd>
+                <dt class="col-sm-3">最新回覆</dt>
+                <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(data.IssueFeedback) ? "—" : data.IssueFeedback)</dd>
+            </dl>
+        </div>
+    </div>
+
+    @if (data.FeedbackHistory.Count > 0)
+    {
+        <div class="card shadow-sm mb-4" data-testid="feedback-history-section">
+            <div class="card-header">回覆歷程</div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>狀態變更</th>
+                            <th>回覆</th>
+                            <th>處理人員</th>
+                            <th>時間</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in data.FeedbackHistory)
+                        {
+                            <tr>
+                                <td>@row.Seq</td>
+                                <td>@(row.FromStatusName ?? "—") → @row.ToStatusName</td>
+                                <td>@(string.IsNullOrWhiteSpace(row.FeedbackText) ? "—" : row.FeedbackText)</td>
+                                <td>@row.HandlerName</td>
+                                <td>@DateTimeHelper.FormatDateTime(row.FeedbackAt)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <div class="card shadow-sm" data-testid="admin-edit-form-section">
+        <div class="card-header">維運處理</div>
+        <div class="card-body">
+            @if (readOnly)
+            {
+                <div class="alert alert-secondary mb-0">此案件已結案，不可再編輯。</div>
+            }
+            else
+            {
+                <form method="post" asp-page-handler="Submit">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="Input.TargetStatusCode" class="form-label">目標狀態</label>
+                        <select asp-for="Input.TargetStatusCode" class="form-select" data-testid="select_target_status">
+                            @foreach (var option in data.TargetStatusOptions)
+                            {
+                                <option value="@option.Code">@option.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.TargetStatusCode" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.FeedbackText" class="form-label">本次處理回覆</label>
+                        <textarea asp-for="Input.FeedbackText" class="form-control" rows="4" data-testid="textarea_issue_feedback"></textarea>
+                        <span asp-validation-for="Input.FeedbackText" class="text-danger"></span>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary" data-testid="button_submit_feedback">提交</button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

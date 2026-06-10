@@ -1,0 +1,132 @@
+@page "/User/Status"
+@model IssueReportSite.Pages.User.StatusModel
+@{
+    ViewData["Title"] = "狀態查詢";
+}
+
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+        {
+            <div class="alert alert-success">@Model.SuccessMessage</div>
+        }
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="alert alert-danger">@errorMessage</div>
+        }
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">案號查詢</div>
+            <div class="card-body">
+                <form method="get" class="row g-3 align-items-end">
+                    <div class="col-md-8">
+                        <label class="form-label" for="ReportNumber">案號</label>
+                        <input asp-for="ReportNumber" class="form-control" data-testid="input_case_number" />
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary w-100" data-testid="button_query">查詢</button>
+                    </div>
+                </form>
+
+                @if (Model.ShowNotFound)
+                {
+                    <div class="alert alert-warning mt-3 mb-0" data-testid="not_found_message">查無此案號，請確認後再試。</div>
+                }
+
+                @if (Model.QueryResult is not null)
+                {
+                    <div class="card mt-3 border-info" data-testid="query_result_card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6"><strong>案號：</strong>@Model.QueryResult.ReportNumber</div>
+                                <div class="col-md-6" data-testid="result_status"><strong>狀態：</strong><span class="@IssueReportStatusUiHelper.GetUserFacingBadgeClass(Model.QueryResult.StatusCode)">@Model.QueryResult.StatusName</span></div>
+                                <div class="col-md-6 mt-2"><strong>回報人：</strong>@Model.QueryResult.ReporterName</div>
+                                <div class="col-md-6 mt-2"><strong>回報時間：</strong>@DateTimeHelper.FormatDateTime(Model.QueryResult.ReportAt)</div>
+                                <div class="col-12 mt-2"><strong>問題描述：</strong>@Model.QueryResult.IssueDescription</div>
+                                <div class="col-12 mt-2" data-testid="result_feedback">
+                                    <strong>處理回覆：</strong>@(string.IsNullOrWhiteSpace(Model.QueryResult.IssueFeedback) ? "—" : Model.QueryResult.IssueFeedback)
+                                </div>
+                            </div>
+                            @if (IssueReportStatusUiHelper.ShowConfirmButtons(Model.QueryResult.StatusCode))
+                            {
+                                <form method="post" class="mt-3">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@Model.QueryResult.Id" />
+                                    <div class="mb-3">
+                                        <label class="form-label" for="ConfirmFeedback">確認說明（選填）</label>
+                                        <textarea asp-for="ConfirmFeedback" class="form-control" rows="3" maxlength="2000"
+                                                  placeholder="可補充修復情況或尚未修復的原因" data-testid="textarea_confirm_feedback"></textarea>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button type="submit" asp-page-handler="ConfirmFixed" asp-route-id="@Model.QueryResult.Id"
+                                                class="btn btn-success" data-testid="button_confirm_fixed">確認已修復</button>
+                                        <button type="submit" asp-page-handler="ConfirmNotFixed" asp-route-id="@Model.QueryResult.Id"
+                                                class="btn btn-outline-danger" data-testid="button_confirm_not_fixed">尚未修復</button>
+                                    </div>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (Model.IssueList is not null)
+        {
+            <div class="card shadow-sm">
+                <div class="card-header">全部回報清單</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0" data-testid="issue_list_table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>案號</th>
+                                    <th>回報人</th>
+                                    <th>狀態</th>
+                                    <th>回報時間</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var i = 0; i < Model.IssueList.Items.Count; i++)
+                                {
+                                    var item = Model.IssueList.Items[i];
+                                    <tr>
+                                        <td>@item.ReportNumber</td>
+                                        <td>@item.ReporterName</td>
+                                        <td><span class="@IssueReportStatusUiHelper.GetUserFacingBadgeClass(item.StatusCode)">@item.StatusName</span></td>
+                                        <td>@DateTimeHelper.FormatDateTime(item.ReportAt)</td>
+                                        <td>
+                                            <a asp-page="/User/Details" asp-route-id="@item.Id" class="btn btn-info btn-sm" data-testid="btn-view-@i" title="詳細">詳細</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @if (Model.IssueList.TotalPages > 1)
+                {
+                    <div class="card-footer">
+                        <nav aria-label="頁面導覽" data-testid="pagination">
+                            <ul class="pagination pagination-sm mb-0 justify-content-end">
+                                <li class="page-item @(Model.IssueList.HasPreviousPage ? "" : "disabled")">
+                                    <a class="page-link" asp-page="./Status" asp-route-PageIndex="@(Model.IssueList.PageIndex - 1)" asp-route-ReportNumber="@Model.ReportNumber">上一頁</a>
+                                </li>
+                                @for (var p = 1; p <= Model.IssueList.TotalPages; p++)
+                                {
+                                    <li class="page-item @(p == Model.IssueList.PageIndex ? "active" : "")">
+                                        <a class="page-link" asp-page="./Status" asp-route-PageIndex="@p" asp-route-ReportNumber="@Model.ReportNumber">@p</a>
+                                    </li>
+                                }
+                                <li class="page-item @(Model.IssueList.HasNextPage ? "" : "disabled")">
+                                    <a class="page-link" asp-page="./Status" asp-route-PageIndex="@(Model.IssueList.PageIndex + 1)" asp-route-ReportNumber="@Model.ReportNumber">下一頁</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

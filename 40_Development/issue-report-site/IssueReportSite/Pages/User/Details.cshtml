@@ -1,0 +1,106 @@
+@page "/User/Details"
+@model IssueReportSite.Pages.User.DetailsModel
+@{
+    ViewData["Title"] = "回報詳細";
+}
+
+@if (Model.Detail is not null)
+{
+    var detail = Model.Detail;
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="alert alert-success">@Model.SuccessMessage</div>
+            }
+            @if (TempData["ErrorMessage"] is string errorMessage)
+            {
+                <div class="alert alert-danger">@errorMessage</div>
+            }
+
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h1 class="h5 mb-0">回報詳細</h1>
+                    <a asp-page="/User/Status" class="btn btn-secondary btn-sm" data-testid="button_back_to_list">返回列表</a>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">案號</dt>
+                        <dd class="col-sm-9" data-testid="field_case_number">@detail.ReportNumber</dd>
+                        <dt class="col-sm-3">狀態</dt>
+                        <dd class="col-sm-9" data-testid="field_status"><span class="@IssueReportStatusUiHelper.GetUserFacingBadgeClass(detail.StatusCode)">@detail.StatusName</span></dd>
+                        <dt class="col-sm-3">回報人</dt>
+                        <dd class="col-sm-9" data-testid="field_reporter_name">@detail.ReporterName</dd>
+                        <dt class="col-sm-3">系統</dt>
+                        <dd class="col-sm-9" data-testid="field_system_module">@detail.SystemModuleName</dd>
+                        <dt class="col-sm-3">問題描述</dt>
+                        <dd class="col-sm-9" data-testid="field_issue_description">@detail.IssueDescription</dd>
+                        <dt class="col-sm-3">處理回覆</dt>
+                        <dd class="col-sm-9" data-testid="field_feedback">@(string.IsNullOrWhiteSpace(detail.IssueFeedback) ? "—" : detail.IssueFeedback)</dd>
+                        <dt class="col-sm-3">回報時間</dt>
+                        <dd class="col-sm-9" data-testid="field_report_at">@DateTimeHelper.FormatDateTime(detail.ReportAt)</dd>
+                        <dt class="col-sm-3">建立時間</dt>
+                        <dd class="col-sm-9" data-testid="field_created_at">@DateTimeHelper.FormatDateTime(detail.CreatedAt)</dd>
+                        @if (detail.UserConfirmationAt.HasValue)
+                        {
+                            <dt class="col-sm-3">確認時間</dt>
+                            <dd class="col-sm-9" data-testid="field_user_confirmation_at">@DateTimeHelper.FormatDateTime(detail.UserConfirmationAt)</dd>
+                        }
+                    </dl>
+
+                    @if (detail.FeedbackHistory.Count > 0)
+                    {
+                        <div class="mt-4" data-testid="feedback-history-section">
+                            <h2 class="h6 mb-2">回覆歷程</h2>
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0" data-testid="feedback-history-table">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>狀態變更</th>
+                                            <th>回覆</th>
+                                            <th>處理人員</th>
+                                            <th>時間</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var row in detail.FeedbackHistory)
+                                        {
+                                            <tr>
+                                                <td>@row.Seq</td>
+                                                <td>@(row.FromStatusName ?? "—") → @row.ToStatusName</td>
+                                                <td>@(string.IsNullOrWhiteSpace(row.FeedbackText) ? "—" : row.FeedbackText)</td>
+                                                <td data-testid="feedback-handler-@row.Seq">@row.HandlerName</td>
+                                                <td>@DateTimeHelper.FormatDateTime(row.FeedbackAt)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+
+                    @if (IssueReportStatusUiHelper.ShowConfirmButtons(detail.StatusCode))
+                    {
+                        <form method="post" class="mt-3">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="ReportNumber" />
+                            <div class="mb-3">
+                                <label class="form-label" for="ConfirmFeedback">確認說明（選填）</label>
+                                <textarea asp-for="ConfirmFeedback" class="form-control" rows="3" maxlength="2000"
+                                          placeholder="可補充修復情況或尚未修復的原因" data-testid="textarea_confirm_feedback"></textarea>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="submit" asp-page-handler="ConfirmFixed"
+                                        class="btn btn-success" data-testid="button_confirm_fixed">確認已修復</button>
+                                <button type="submit" asp-page-handler="ConfirmNotFixed"
+                                        class="btn btn-outline-danger" data-testid="button_confirm_not_fixed">尚未修復</button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

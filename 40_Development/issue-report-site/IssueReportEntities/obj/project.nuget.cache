@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "dgSpecHash": "seMd1X1T8Ac=",
+  "success": true,
+  "projectFilePath": "D:\\Workspace\\Projects\\IssueReport-Rewrite\\40_Development\\issue-report-site\\IssueReportEntities\\IssueReportEntities.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.entityframeworkcore\\10.0.8\\microsoft.entityframeworkcore.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.entityframeworkcore.abstractions\\10.0.8\\microsoft.entityframeworkcore.abstractions.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.entityframeworkcore.analyzers\\10.0.8\\microsoft.entityframeworkcore.analyzers.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.entityframeworkcore.relational\\10.0.4\\microsoft.entityframeworkcore.relational.10.0.4.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.caching.abstractions\\10.0.8\\microsoft.extensions.caching.abstractions.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.caching.memory\\10.0.8\\microsoft.extensions.caching.memory.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.configuration.abstractions\\10.0.4\\microsoft.extensions.configuration.abstractions.10.0.4.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.dependencyinjection\\10.0.8\\microsoft.extensions.dependencyinjection.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.dependencyinjection.abstractions\\10.0.8\\microsoft.extensions.dependencyinjection.abstractions.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.logging\\10.0.8\\microsoft.extensions.logging.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.logging.abstractions\\10.0.8\\microsoft.extensions.logging.abstractions.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.options\\10.0.8\\microsoft.extensions.options.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\microsoft.extensions.primitives\\10.0.8\\microsoft.extensions.primitives.10.0.8.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\npgsql\\10.0.3\\npgsql.10.0.3.nupkg.sha512",
+    "C:\\Users\\Carly\\AppData\\Local\\Temp\\cursor-sandbox-cache\\3fba95ece4225b4a5c6b3a5d2092cb95\\nuget\\npgsql.entityframeworkcore.postgresql\\10.0.2\\npgsql.entityframeworkcore.postgresql.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}

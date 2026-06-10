@@ -1,0 +1,77 @@
+@page "/User/Index"
+@model IssueReportSite.Pages.User.IndexModel
+@{
+    ViewData["Title"] = "問題回報";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h1 class="h4 mb-0">問題回報</h1>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="alert alert-success" role="alert" data-testid="success_message">@Model.SuccessMessage</div>
+                }
+                @if (TempData["ErrorMessage"] is string errorMessage)
+                {
+                    <div class="alert alert-danger" role="alert">@errorMessage</div>
+                }
+
+                <form method="post" asp-page-handler="Create" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    <div class="mb-3">
+                        <label asp-for="Input.ReporterName" class="form-label"></label>
+                        <input asp-for="Input.ReporterName" class="form-control" data-testid="input_reporter_name" />
+                        <span asp-validation-for="Input.ReporterName" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.SystemModuleCode" class="form-label"></label>
+                        <select asp-for="Input.SystemModuleCode" asp-items="Model.SystemModuleOptions" class="form-select" data-testid="select_system_module">
+                            <option value="">-- 請選擇系統 --</option>
+                        </select>
+                        <span asp-validation-for="Input.SystemModuleCode" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.IssueDescription" class="form-label"></label>
+                        <textarea asp-for="Input.IssueDescription" class="form-control" rows="5" data-testid="textarea_issue_description"></textarea>
+                        <span asp-validation-for="Input.IssueDescription" class="text-danger"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">提交時間</label>
+                            <input type="text" class="form-control" value="@Model.DisplayCreatedAt" readonly />
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-primary px-4" data-testid="button_submit">提交</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-start mt-3">
+            <button type="button" class="btn btn-outline-secondary btn-sm"
+                    data-bs-toggle="collapse" data-bs-target="#form-help-block"
+                    aria-expanded="true" data-testid="btn-toggle-form-help">操作說明</button>
+        </div>
+        <div class="collapse show mt-2" id="form-help-block" data-testid="form-help-block">
+            <div class="alert alert-info small">
+                <div class="fw-semibold mb-1">操作說明</div>
+                <ul class="mb-2 ps-3">
+                    <li>填寫姓名、選擇系統、描述問題</li>
+                    <li>點「提交」後記下顯示的案號</li>
+                    <li>至「狀態查詢」頁輸入案號追蹤進度</li>
+                </ul>
+                <p class="mb-0"><strong>可以達成什麼？</strong> 讓維運團隊收到問題並可追蹤處理狀態。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,171 @@
+/* IssueReport Site — UI 設計 token（對齊 INST UI 規範） */
+:root {
+    --bg-main: #f8fafc;
+    --bg-white: #ffffff;
+    --border-color: #e2e8f0;
+    --accent-primary: #14256a;
+    --btn-primary: #2563eb;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --table-header-bg: #f8fafc;
+    --table-border: #e2e8f0;
+
+    /* Bootstrap 5 主題對齊 */
+    --bs-body-font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    --bs-body-color: var(--text-primary);
+    --bs-body-bg: var(--bg-main);
+    --bs-primary: var(--btn-primary);
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-border-color: var(--border-color);
+    --bs-link-color: var(--btn-primary);
+    --bs-link-hover-color: #1d4ed8;
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--bs-body-font-family);
+}
+
+.bg-main {
+    background-color: var(--bg-main) !important;
+}
+
+.bg-white {
+    background-color: var(--bg-white) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.border-color {
+    border-color: var(--border-color) !important;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.page-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.form-label {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.card {
+    background-color: var(--bg-white);
+    border-color: var(--border-color);
+    border-radius: 12px;
+}
+
+.card-header {
+    background-color: var(--table-header-bg);
+    border-bottom-color: var(--border-color);
+    border-left: 4px solid var(--accent-primary);
+    font-weight: 700;
+}
+
+.table {
+    --bs-table-border-color: var(--table-border);
+}
+
+.table thead,
+.table-light {
+    --bs-table-bg: var(--table-header-bg);
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: var(--table-header-bg);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--btn-primary);
+    --bs-btn-border-color: var(--btn-primary);
+    --bs-btn-hover-bg: #1d4ed8;
+    --bs-btn-hover-border-color: #1d4ed8;
+    --bs-btn-active-bg: #1e40af;
+    --bs-btn-active-border-color: #1e40af;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.btn-outline-secondary,
+.btn-secondary {
+    border-radius: 8px;
+}
+
+.btn-danger,
+.btn-outline-danger {
+    border-radius: 8px;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem var(--bg-white), 0 0 0 0.25rem rgba(37, 99, 235, 0.35);
+}
+
+.navbar {
+    background-color: var(--bg-white) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--accent-primary) !important;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-white);
+}
+
+.status-chip {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: var(--table-header-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.badge.text-bg-orange {
+    color: #fff;
+    background-color: #fd7e14;
+}

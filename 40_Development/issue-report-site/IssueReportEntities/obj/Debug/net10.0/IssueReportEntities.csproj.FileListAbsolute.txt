@@ -1,0 +1,12 @@
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\bin\Debug\net10.0\IssueReportEntities.deps.json
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\bin\Debug\net10.0\IssueReportEntities.dll
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\bin\Debug\net10.0\IssueReportEntities.pdb
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\IssueReportEntities.csproj.AssemblyReference.cache
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\IssueReportEntities.GeneratedMSBuildEditorConfig.editorconfig
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\IssueReportEntities.AssemblyInfoInputs.cache
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\IssueReportEntities.AssemblyInfo.cs
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\IssueReportEntities.csproj.CoreCompileInputs.cache
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\IssueReportEntities.dll
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\refint\IssueReportEntities.dll
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\IssueReportEntities.pdb
+D:\Workspace\Projects\IssueReport-Rewrite\40_Development\issue-report-site\IssueReportEntities\obj\Debug\net10.0\ref\IssueReportEntities.dll
